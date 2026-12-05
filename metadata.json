@@ -1,0 +1,6 @@
+{
+  "name": "Dev Medical — Online Pharmacy & Healthcare",
+  "description": "Serene, trusted online pharmacy and tele-healthcare storefront (coppercells.in) offering pharmacist-verified medicines, health monitors, and 2-hour express delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

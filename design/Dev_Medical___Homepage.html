@@ -1,0 +1,963 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev Medical — Online Pharmacy &amp; Healthcare | coppercells.in</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9c52c35856848ba0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D2A32',
+        'on-primary': '#FFFFFF',
+        'slate-teal': '#8EB1BD',
+        'powder-blue': '#A7C4CE',
+        'teal-deep': '#294B56',
+        'on-teal-deep': '#FFFFFF',
+        'teal-soft': '#D8E7EC',
+        'on-teal-soft': '#1D2A32',
+        'alabaster': '#F8F9FA',
+        'sand': '#F2F3F0',
+        'surface': '#FFFFFF',
+        'on-surface': '#1D2A32',
+        'on-surface-muted': '#536069',
+        'outline-light': '#E5E8EB',
+        'outline': '#85939C',
+        'cat-blue': '#E8F1F5',
+        'cat-mint': '#E9F3F0',
+        'cat-sand': '#F4F1EA',
+        'cat-sage': '#EDF3EC',
+        'cat-lavender': '#EFEFF6',
+        'cat-peach': '#F8EFEA',
+        'success': '#2E6F5E',
+        'on-success': '#FFFFFF',
+        'warning': '#AC6600',
+        'error': '#BA1A1A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '64px', letterSpacing: '-1.12px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.88px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.48px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html { scroll-behavior: smooth; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-alabaster text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. Top Utility & Navigation Bar -->
+    <div class="bg-primary text-on-primary">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-2 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-lg">
+          <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+            <span data-design-text-token="body-sm">+91 22 4890 1200</span>
+          </span>
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="body-sm">care@coppercells.in</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-gutter-xs font-label text-label-md text-on-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="label-md">Express 2-hour doorstep delivery on verified orders</span>
+        </div>
+      </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-light">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="10" y="4" width="4" height="16" rx="1.5" fill="currentColor"></rect>
+              <rect x="4" y="10" width="16" height="4" rx="1.5" fill="currentColor"></rect>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface leading-none" data-design-text-token="title-lg">Dev Medical</span>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">coppercells.in</span>
+          </div>
+        </a>
+
+        <!-- Centered Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#top" class="font-label text-label-lg text-on-surface transition-colors duration-state-change hover:text-teal-deep" data-design-text-token="label-lg">Home</a>
+          <a href="#offers" class="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-on-surface" data-design-text-token="label-lg">Medicines</a>
+          <a href="#categories" class="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-on-surface" data-design-text-token="label-lg">Categories</a>
+          <a href="#bestsellers" class="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-on-surface" data-design-text-token="label-lg">Lab Tests</a>
+          <a href="#consult" class="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-on-surface" data-design-text-token="label-lg">Consult Doctor</a>
+          <a href="#faq" class="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-on-surface" data-design-text-token="label-lg">About</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="prescription-cta" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-teal focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">prescriptions</span>
+            <span data-design-text-token="label-lg">Order via Prescription</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search medicines" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-light text-on-surface transition-colors duration-state-change ease-state-change hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-teal">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Shopping cart, 2 items" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-light text-on-surface transition-colors duration-state-change ease-state-change hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-teal">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">
+              <span data-design-text-token="label-md">2</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. Hero Section -->
+      <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin pt-gutter-lg pb-section">
+        <div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-powder-blue to-slate-teal px-gutter-lg py-gutter-xl lg:px-14 lg:py-16">
+          <!-- Oversized Background Watermark Typography -->
+          <div aria-hidden="true" class="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center lg:justify-end lg:pr-12 overflow-hidden">
+            <svg class="w-[760px] lg:w-[960px] h-auto text-surface opacity-25" viewBox="0 0 960 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="50%" y="175" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="185" letter-spacing="-4">Pharmacy</text>
+            </svg>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Left Content -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+              <!-- Floating Glassmorphic Stat Card -->
+              <div class="backdrop-blur-md bg-surface/85 border border-surface/70 rounded-lg px-gutter-md py-3 flex items-center gap-gutter-lg shadow-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">98.5% Genuine Medicines</span>
+                    <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Licensed Batch Verification</span>
+                  </div>
+                </div>
+                <div class="hidden sm:block w-px h-8 bg-outline-light"></div>
+                <div class="hidden sm:flex flex-col">
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Fast Delivery</span>
+                  <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Within 2 Hours</span>
+                </div>
+              </div>
+
+              <h1 class="font-headline text-display-xl-mobile lg:text-display-xl text-primary text-balance" data-design-text-token="display-xl">
+                Serene, Trusted Pharmacy Care at Your Doorstep
+              </h1>
+
+              <p class="font-body text-body-lg text-primary max-w-prose text-pretty" data-design-text-token="body-lg">
+                Dev Medical (coppercells.in) brings pharmacist-verified prescription medicines, clinical wellness supplements, and certified doctor consultations together in one calm, reliable destination.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <!-- COMPONENT: button-primary -->
+                <a href="#offers" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-xl py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-lg">Shop Now</span>
+                </a>
+                <a href="#consult" class="inline-flex items-center justify-center rounded-full bg-surface text-on-surface px-gutter-lg py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-alabaster">
+                  <span data-design-text-token="label-lg">Consult a Doctor</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Pharmacist Portrait -->
+            <div class="lg:col-span-6 flex justify-center lg:justify-end">
+              <div class="relative w-full max-w-md rounded-xl overflow-hidden bg-surface/30 border border-surface/50 shadow-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCY2waMtD4Pu68rOObtavIuDwglVQYh1nNTVOI9G7DlZkAd3pBKM-XWYV2onir9OtcMvRiwYVlCkFa-eRjIPVYuaH1lhhBDR_lZMMifhD3P6eJ2xu0K9welDNM2WDz0Vapd5qWZ_3SzBTcfOaoFLjXiir930doNDPezy1Im4yQ9Bmu2o0Vvz39MmrKvsLNAm2TWjJn4tVszyUgqHRKKNsX7Dmsk_0CxDPHyDvKcbUmuuD5ZtaD1nEng8A" alt="Licensed Dev Medical pharmacist in white lab coat" class="w-full h-[380px] lg:h-[440px] object-cover object-top" data-stitch-original-src="1babc65eca6eda8a===../../images/hero_pharmacist.jpg">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Popular Categories Grid -->
+      <section id="categories" class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin pb-section">
+        <div class="text-center mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Our Popular Categories
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-lg">
+          <a href="#offers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center gap-gutter-sm text-center">
+            <div class="w-full aspect-square rounded-lg bg-cat-blue p-gutter-md overflow-hidden flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:-translate-y-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAh_5qCkyF_ifGvevYKfWZ5DAstIvn0K1QtG5mzF5EvgW0N497FuXecqqorjrUk_h2yJpRFbrrczd8v5MTt_M3_0X-bo4AzvhEwJzYxmhbIezpvbJUq_sO8UfVFAHC0bHZ_f7IqqVDfI4y6S2IkC5WV6ahO_apuSH5S0KymvZlI_5YhEARq2SUHSnEAg0DF1jIuyqdwsGGEgzR-el1iZ-OfGBEU5EbEmJhojntMHmosUmTmd0y_" alt="Diabetes Care devices and supplies" class="w-full h-full object-cover rounded-md" data-stitch-original-src="749167ab0a73ff3f===../../images/cat_diabetes.jpg">
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Diabetes Care</span>
+          </a>
+
+          <a href="#offers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center gap-gutter-sm text-center">
+            <div class="w-full aspect-square rounded-lg bg-cat-mint p-gutter-md overflow-hidden flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:-translate-y-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdT26gAh1SaQwPPs0U2b9IWP53KhMcr581oI8tPyk9oV3KophddUv0xCTn40SpuNyJgDya7nROdqHEzJ3JXoC1VLZ7YLAHs_USxWp7DrttaxZsSw3YnIb4hJB8wxbGsjXd5pzR50nIYJRXws1dBdcWxDuTIJkKPe2XFaP0PFgoQ-xNrkM1iSQZ1PvU1md2E1VmBdGAV-vb6BxRsBiq8KL6nuVgaR52_rIAg7-KxW09PO-JSDM" alt="Cardiac Care monitors and supplements" class="w-full h-full object-cover rounded-md" data-stitch-original-src="8f6ecd70d5078a67===../../images/cat_cardiac.jpg">
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cardiac Care</span>
+          </a>
+
+          <a href="#offers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center gap-gutter-sm text-center">
+            <div class="w-full aspect-square rounded-lg bg-cat-sand p-gutter-md overflow-hidden flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:-translate-y-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLGekHQLtXY_2NR0zLjwNJLZR0VQ_xZxTWwh8HNz7dvCh1Uu-Dm18SlucEjiqn5eG_6SPXfuRAkKV4YW1N1p5_bFq9X41naWZGjcCjGPzV0JZULm5yaFKf2Z3SzEprv4EvxVFJpzackQir2X-9jaCDEucdoYlXsvNMVC8uKDEWbbWy45F8O6Oj1DpKMBpjl3QsWrTWKfCXfdUqu5oPB4uBrTMOhdnwHJ200AUoAzyJXFi9c9SD" alt="Clinical Skincare serums and creams" class="w-full h-full object-cover rounded-md" data-stitch-original-src="5683cae432345cb9===../../images/cat_skincare.jpg">
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Skincare</span>
+          </a>
+
+          <a href="#offers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center gap-gutter-sm text-center">
+            <div class="w-full aspect-square rounded-lg bg-cat-sage p-gutter-md overflow-hidden flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:-translate-y-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD05JUUEEL9fpL5dm2VFvZHEAbujyQScLda45mqOUmOSzAahr-MAqMlez-WNYCME48rQcJfK5tjmihUF-tGZcOwJ6fXmfLKyJQU_51F7svLoD-zcqFayPhDuH1brvySNV2E0eUiQhKAL59pbT5bG6Ly8OawhNgeh2lozWorbfEkpdW3YeMzlOWy3EdHo3b6VJ2bJLPu6nU7qrZpDXUMxOokUVLA6bn0mlQCKxM7-U6MlUOBC6V9zi1Y1A" alt="Pain Relief balms and patches" class="w-full h-full object-cover rounded-md" data-stitch-original-src="2a86a307fe262d06===../../images/cat_pain_relief.jpg">
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pain Relief</span>
+          </a>
+
+          <a href="#offers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center gap-gutter-sm text-center">
+            <div class="w-full aspect-square rounded-lg bg-cat-lavender p-gutter-md overflow-hidden flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:-translate-y-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDu-r1GJdFguPYRo9kAlLhAXS9Vuca0Qj6B37KkuoRpkB4NUt_w_gh5SU58DETsqN8h9JNsWj5rDKS5_--d2smdKoCXE-ShKTawfLQ9yVQwWCAUsyx11IfIPul41Jfi6DDubmqv1o9jksb3lsR-I6KpWYLXk-VAPpp5_Z8Yk5JaZxnJpFvvQSKBRn-He73Sytd0LyzeoJgTSG91XAKsNgGBH4WTxBG7Bn6CCRVn275hCW6k_j1-" alt="Immunity and Vitamins bottles" class="w-full h-full object-cover rounded-md" data-stitch-original-src="3ef60a94cb551b4e===../../images/cat_immunity.jpg">
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Immunity &amp; Vitamins</span>
+          </a>
+
+          <a href="#offers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center gap-gutter-sm text-center">
+            <div class="w-full aspect-square rounded-lg bg-cat-peach p-gutter-md overflow-hidden flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:-translate-y-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7F769MdPBnZXkilIdzz3oWqxI3138ZbuMjDrUCLtZqFZP9GScN6dDtU55n6rpUwP6EnsHN3PQIOYDYcK49uwEw_bb5NiT_zAyoTqJlWN6J47MXxzrr-P3y_ORm98nOA17L_eg33zpS_QulrgqKW6WXgdIcunTyMAZcNWwqNnAert0E7hNR4rP4KLLHtme3pfW-AcMLKiKvTv2Y1BjkWh7bDlJytuNqFWVZnyINZ3R3UknClXOsQ" alt="Baby and Mother Care gentle essentials" class="w-full h-full object-cover rounded-md" data-stitch-original-src="8fa0710895fb73e7===../../images/cat_baby_care.jpg">
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Baby &amp; Mother Care</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. Today's Best Offers -->
+      <section id="offers" class="bg-surface border-y border-outline-light py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-xl">
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Today&#39;s Best Offer Just For You
+            </h2>
+            <!-- COMPONENT: button-secondary -->
+            <a href="#bestsellers" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full bg-surface text-on-surface border border-outline-light px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sand">
+              <span data-design-text-token="label-lg">See more</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Offer 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-teal-soft text-on-teal-soft px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">20% Off</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-48 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrByqToOKYNRMUll9qEI1jVF7Zb0Rsbuy6_KaBtyC9HlLzVcytdEGBc_dqL-i3KOtV3RvOZ3u7FRn4-VUfiIvtRViboB4dAFGbO2THNEANaT9enZwit8n4Inq6D9MNnjbBWyEXC95U8SZ0bTwfMJD2JOfBCiY5-hJd8JtZbO9Zn68OqJHhyCFulmAWkEZoBQDzY24YoICtfnJbzV7SiMrUfWfy-CoA-_J1KTUFgfKjJME7Q3VIt8drhn" alt="GlucoCheck Smart Digital Monitor Kit" class="w-full h-full object-contain" data-stitch-original-src="9860958460ffebe0===../../images/prod_glucometer.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">GlucoCheck Smart Monitor Kit</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹1,199</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Offer 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-teal-soft text-on-teal-soft px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">15% Off</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-48 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmaYNnG5ayUD1GPgfniRjq_ZL7kVlHDZrGXOZ1HyUXSxEbZvaAQrioUBrbBYNRTXJbnDc9jWo_3Hjh5r8jLF6bv4GGNkRUUMII7o_PZnAjbGte6zQQFReD_Pj4y9mFuivAZOjq4Pj24ygkwSTuyFCStGT5nHr5BL1USM1kNqA-QR_TnbCT9zXZOVb614B5xlNMf2OQguq3QMRVnq04wZvYmVVXT67ctBxQ5nJoDz83u0wWRg" alt="NordicPure Omega-3 Softgels 60ct" class="w-full h-full object-contain" data-stitch-original-src="be8c662431d4ea28===../../images/prod_omega3.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">NordicPure Omega-3 Softgels</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹649</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Offer 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-teal-soft text-on-teal-soft px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">18% Off</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-48 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1f7nqcgjpL93IpKCoap-zGNRzXcn2_EGnTeTIo5WlwYG9GHgCCG6Gy4lwXLtdx7hj4ZBhjtvf88IlLlkfCublnSXCGode_aEr_ra9UvFZzitBHVb08VNZbTLzVWxjSvyDr6HGWTRJNRORSgy7JFZMlaFCxqHGY3A_U5bF36dGsSr6gC46eYtgFVlQaNhXzDc25YBjSjtA9sP23kAUC3q1_UUPerSuZE09Mh33ai-FvdZOqCA2dcwOMjU" alt="ThermoSense Contactless IR Thermometer" class="w-full h-full object-contain" data-stitch-original-src="0cf32fb41330cf3d===../../images/prod_thermometer.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ThermoSense IR Thermometer</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹899</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Offer 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-teal-soft text-on-teal-soft px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">12% Off</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-48 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNj7txUKA6lxnytJ3i9ghzvHomWoG-DNaXadUWqFGJFTVKGNQM6WEa1lip88ot4Sko2oAxsND61EuCTsP5DHUg9ZKRqDU9DH7cmzhW718Mag5Mka8CxUAw_F9Za06iLff7it6PZymWOaQJJJl5fpUkv4E1TrJH8OIYgFwFVh6aMFK9pJEeJgEkZ-sxBn5SH17Uwm1sfn0R1v2RCYvmrf4L3i2mLyC4ariBEros_oOXevkDcO5-S_Ag" alt="D3 + K2 Clinical Oral Drops" class="w-full h-full object-contain" data-stitch-original-src="4d828437a120581b===../../images/prod_vitamind3.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vitamin D3 + K2 Oral Drops</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹449</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Seasonal Exclusive Solutions -->
+      <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-section">
+        <div class="text-center mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Our Seasonal Exclusive Solutions
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Banner 1: Muted Teal -->
+          <article class="rounded-xl bg-teal-soft p-gutter-lg flex flex-col justify-between gap-gutter-md overflow-hidden h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-md text-on-teal-soft" data-design-text-token="headline-md">Cold &amp; Flu Relief</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Targeted decongestants, lozenges, and steam essentials.</p>
+              <a href="#bestsellers" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary mt-gutter-xs hover:underline">
+                <span data-design-text-token="label-lg">Shop now</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+            <div class="rounded-lg overflow-hidden h-48">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBhfchwQGfddxVJRsMNthlAQusNg_gMLYAKip0K6UtZRP-e67P58nbqmY3Va54xt3rqm21lbfJO_UA6uV0QX5QZg8OSIg0HNA7JirrvSNr4TgAJ_e9m4MxBQPDwq1y9DlMHRZCZLtSUgzRmjMd7z8aVDJsf9GePvI1SIP90dWNlZiCxoSgSAQWUW6QxsKtoN03-AYFaq7LkP1DjLPLej8J51n__qe02bXgrzhNJ3DnSzj3sd8eYsabiEXW" alt="Warm herbal relief for cold and flu" class="w-full h-full object-cover object-top" data-stitch-original-src="898f3556d224c66f===../../images/seasonal_cold_flu.jpg">
+            </div>
+          </article>
+
+          <!-- Banner 2: Warm Sand -->
+          <article class="rounded-xl bg-sand p-gutter-lg flex flex-col justify-between gap-gutter-md overflow-hidden h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Allergy Care</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Non-drowsy antihistamines and saline nasal sprays.</p>
+              <a href="#bestsellers" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary mt-gutter-xs hover:underline">
+                <span data-design-text-token="label-lg">Shop now</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+            <div class="rounded-lg overflow-hidden h-48">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDUUlmgNnaF5rM7yljM6qhhDA0X0YAPc0-siotzu6Z9RW3ZFwvWj1WfH_-SE8hbA9P01hOV4k_iNgdg1iHnBwaABNIePywIvkpzYLYP4bZqEgT7Vti-MTYEaPcUs9uT__JJdmmHOVlpdOo2FofYHqUroc7WS2UYPTunfdVP44KdoWUkd7_yE3zZD9ZepLsirENz9VXYqcjIAagMdeJEV7htamnHzsEyvxetUBUTWcnVmda4qDrq15dnQ" alt="Man breathing fresh morning air allergy-free" class="w-full h-full object-cover object-top" data-stitch-original-src="194406ebefbd61b1===../../images/seasonal_allergy.jpg">
+            </div>
+          </article>
+
+          <!-- Banner 3: Pale Grey / Alabaster -->
+          <article class="rounded-xl bg-surface border border-outline-light p-gutter-lg flex flex-col justify-between gap-gutter-md overflow-hidden h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Daily Wellness</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Daily multivitamins, probiotics, and hydration formulas.</p>
+              <a href="#bestsellers" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary mt-gutter-xs hover:underline">
+                <span data-design-text-token="label-lg">Shop now</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+            <div class="rounded-lg overflow-hidden h-48">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrABJHzWsPDa4NWhfTm6w8mx6x9ZSt9CIY1Pnm95eAzliL_HUkyZsre0tnPEdLJcD5kTsh60oY8Z536BRUHp82KfoGZaUsYJ8v68iDeKexBEck_x5BNJ0ubP6vOgbFrJ0v4joBtJ4Yr_dPCMv80FS7HVnxrmAOOa1ncFr1JNk2P8fp-1xAsEBzlmuJHl0t_xbr-hbU_AnWAKlzycYp51mkj2mx4Q6OtrjROk0n5cQj8UYAmTh6TsSdb6qOsR" alt="Healthy daily wellness lifestyle portrait" class="w-full h-full object-cover object-top" data-stitch-original-src="1cc20939503e5369===../../images/seasonal_wellness.jpg">
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Best Seller Products (2 rows x 4 columns) -->
+      <section id="bestsellers" class="bg-surface border-y border-outline-light py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin">
+          <div class="text-center mb-gutter-xl">
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Our Best Seller Products
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Best Seller 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-sand text-on-surface px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">Best Seller</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3xStiOR_2C4LXnRWQapZCT_aAszlm4c7bI6DN1GgOvR-AWaI2zQmsWKhmzMTVmehSgRAiGrjsqGHw8so2vRPJNNu1pnNLjIZKqc20CQ0Vi0V2kDLzCbpljKRMFpYnDz6h4ecqg3yHVkXZRYjj2h0OwbmsUFhqEzGo1rIfmKHYtCyDa-4-WlGhvHVMc7edLqrMXR50eRnnmo22xDEARv1Vf6DUrQlq__dXuiURO-EU8ZNH3X9cDDWV" alt="ArmCare Digital Blood Pressure Monitor" class="w-full h-full object-contain" data-stitch-original-src="f497e93e3edbe962===../../images/prod_bp_monitor.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ArmCare Digital BP Monitor</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹1,850</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Best Seller 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-sand text-on-surface px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">Top Rated</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkg6N_4r2c3zSgRoI7K-cEmJEXhX1Bd7umQXsRRsFRSO4fGHR6ThvKdg6-Ej1T2aqzUi8mwho9eL2nPtYOgBgXTJM6GmDbhmCS6cigPiBKZxd0Jh5cuIHHABEvqrpa4uL1P89pyo5bm7mLMnkhU_BiOtCq0ynLbbsl7gG26aoq_iMgOm3Tz1YSm7gh0qJhdfY5P1h-yXBaVjfAGzuQ03MlZzFoN-6FAOAHI8_Evb7sY1JAxXtXHvR-" alt="FloraBalance 30B Daily Probiotic" class="w-full h-full object-contain" data-stitch-original-src="413b513b16b29928===../../images/prod_probiotic.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">FloraBalance Daily Probiotic</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹780</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Best Seller 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-sand text-on-surface px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">Clinically Tested</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmAnmHC50KUxvl9N1ESVXzML0IdagO3BZQ9z_ii0K1ymN5CGlBzSPT70wlDIk_hQLr0WvYgtItXBvJ2SE7mOJAmzex_er4_1Y9xPdoHJHgJTKl9OdLpOJbvzfqpSpn-2Q40s-iQhqVXH4YfKUYKX3mCCtX9fJAY43FyYQJcxVfxSUVAyNrXuXZRHtaagFFUAHW3sZYoLz6ygcZc9YZHTmhdOdp96DXDmns8ay-Q0rPcObvQY3lpttu7g" alt="HydraCell Oral Electrolyte Sachets" class="w-full h-full object-contain" data-stitch-original-src="7f6fd101a9f93d18===../../images/prod_electrolyte.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HydraCell Electrolyte Sachets</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹295</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Best Seller 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-sand text-on-surface px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">Dermatologist Pick</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVLULBCg6-XavGTC01mBorhSdnAkUDlp5Ff0UCjQ72gkxGMP0Dv2Fbs6f2Tat2UFk6KxRyQhtE7aA6FF1SoL_0TLwCsvS-XT7XVPK2gN2OBRIryNy9EsgMddFScyG_zQ-MJeDjXbuyQvElgX1CM50D5vr_mVvKOZNrkO5qQYUhgR6d6HoW_b1IS495g8CazeLc2AR1RphaDySqlUxnrslizOZefUtKForuDvp0ZFJfUt4hL-3iIz-v" alt="DermaShield SPF 50 Mineral Sunscreen" class="w-full h-full object-contain" data-stitch-original-src="6152d286171f4a70===../../images/prod_sunscreen.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">DermaShield SPF 50 Gel</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹540</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Best Seller 5 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-sand text-on-surface px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">Value Pack</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNj7txUKA6lxnytJ3i9ghzvHomWoG-DNaXadUWqFGJFTVKGNQM6WEa1lip88ot4Sko2oAxsND61EuCTsP5DHUg9ZKRqDU9DH7cmzhW718Mag5Mka8CxUAw_F9Za06iLff7it6PZymWOaQJJJl5fpUkv4E1TrJH8OIYgFwFVh6aMFK9pJEeJgEkZ-sxBn5SH17Uwm1sfn0R1v2RCYvmrf4L3i2mLyC4ariBEros_oOXevkDcO5-S_Ag" alt="BoneStrength D3 Dropper 30ml" class="w-full h-full object-contain" data-stitch-original-src="4d828437a120581b===../../images/prod_vitamind3.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">BoneStrength D3 30ml</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹390</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Best Seller 6 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-sand text-on-surface px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">Heart Health</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmaYNnG5ayUD1GPgfniRjq_ZL7kVlHDZrGXOZ1HyUXSxEbZvaAQrioUBrbBYNRTXJbnDc9jWo_3Hjh5r8jLF6bv4GGNkRUUMII7o_PZnAjbGte6zQQFReD_Pj4y9mFuivAZOjq4Pj24ygkwSTuyFCStGT5nHr5BL1USM1kNqA-QR_TnbCT9zXZOVb614B5xlNMf2OQguq3QMRVnq04wZvYmVVXT67ctBxQ5nJoDz83u0wWRg" alt="CardioPure EPA DHA Capsules" class="w-full h-full object-contain" data-stitch-original-src="be8c662431d4ea28===../../images/prod_omega3.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">CardioPure EPA+DHA 90ct</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹920</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Best Seller 7 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-sand text-on-surface px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">Fast Dispatch</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrByqToOKYNRMUll9qEI1jVF7Zb0Rsbuy6_KaBtyC9HlLzVcytdEGBc_dqL-i3KOtV3RvOZ3u7FRn4-VUfiIvtRViboB4dAFGbO2THNEANaT9enZwit8n4Inq6D9MNnjbBWyEXC95U8SZ0bTwfMJD2JOfBCiY5-hJd8JtZbO9Zn68OqJHhyCFulmAWkEZoBQDzY24YoICtfnJbzV7SiMrUfWfy-CoA-_J1KTUFgfKjJME7Q3VIt8drhn" alt="SugarTrack Strips 50 Pack" class="w-full h-full object-contain" data-stitch-original-src="9860958460ffebe0===../../images/prod_glucometer.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">SugarTrack Test Kit + Strips</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹1,350</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Best Seller 8 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-light p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-slate-teal h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-sand text-on-surface px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">Family Care</span>
+                <button type="button" aria-label="Add to wishlist" class="wishlist-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-alabaster text-on-surface-muted hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </header>
+              <div class="bg-alabaster rounded-md p-gutter-md flex items-center justify-center h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1f7nqcgjpL93IpKCoap-zGNRzXcn2_EGnTeTIo5WlwYG9GHgCCG6Gy4lwXLtdx7hj4ZBhjtvf88IlLlkfCublnSXCGode_aEr_ra9UvFZzitBHVb08VNZbTLzVWxjSvyDr6HGWTRJNRORSgy7JFZMlaFCxqHGY3A_U5bF36dGsSr6gC46eYtgFVlQaNhXzDc25YBjSjtA9sP23kAUC3q1_UUPerSuZE09Mh33ai-FvdZOqCA2dcwOMjU" alt="TempScan Dual-Mode Thermometer" class="w-full h-full object-contain" data-stitch-original-src="0cf32fb41330cf3d===../../images/prod_thermometer.jpg">
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">TempScan Dual Thermometer</h3>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹1,050</span>
+                  <button type="button" class="add-cart-btn inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-teal-deep transition-colors">
+                    <span data-design-text-token="label-md">Add to Cart</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Doctor & Pharmacist Consultation Cards -->
+      <section id="consult" class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Left Card: Deep Slate-Teal/Navy -->
+          <article class="rounded-xl bg-teal-deep text-on-teal-deep p-gutter-lg lg:p-gutter-xl grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center h-full">
+            <div class="sm:col-span-7 flex flex-col items-start gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface/15 text-on-teal-deep px-3 py-1 font-label text-label-md" data-design-text-token="label-md">
+                <span class="w-2 h-2 rounded-full bg-teal-soft"></span>
+                General Physician
+              </span>
+              <h3 class="font-headline text-headline-md text-on-teal-deep text-balance" data-design-text-token="headline-md">
+                Video Consult with Certified Doctors
+              </h3>
+              <p class="font-body text-body-md text-teal-soft" data-design-text-token="body-md">
+                Get digital prescriptions and personalised medical advice within 15 minutes from Dr. Kavita Rao &amp; team.
+              </p>
+              <button type="button" class="inline-flex items-center justify-center rounded-full bg-surface text-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-alabaster mt-gutter-xs">
+                <span data-design-text-token="label-lg">Book Consultation</span>
+              </button>
+            </div>
+            <div class="sm:col-span-5">
+              <div class="rounded-lg overflow-hidden h-64 bg-primary/20">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4qS5quzYI-fbT9-MWev84lPLUPBnxslRhX4Xrc9IMeuts21s4HWYrso059Pgkw3zmckrtNYqbFKSsyG5LoGL3gOiV3_vavyfmL4tTDZIfU0B0kdTl8lE4ulayQd0rIBHYXB0_WgHKdkHn2FaGEMQ1CAgbq0IgOpLfJ-CiM7AhHPFuS7FPwY89-g34QGnqUlVTSixDCMczLn_O5rpVr2wItQO-ReqJYqpMRYrymJ3QZpeOkTjLp_h5nw" alt="Dr. Kavita Rao General Physician" class="w-full h-full object-cover object-top" data-stitch-original-src="6824fa157bc3b254===../../images/doctor_consult_1.jpg">
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Card: Soft Off-White / Sand -->
+          <article class="rounded-xl bg-sand text-on-surface border border-outline-light p-gutter-lg lg:p-gutter-xl grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center h-full">
+            <div class="sm:col-span-7 flex flex-col items-start gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-teal-soft text-on-teal-soft px-3 py-1 font-label text-label-md" data-design-text-token="label-md">
+                <span class="w-2 h-2 rounded-full bg-success"></span>
+                Clinical Pharmacist
+              </span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Free Pharmacist Review
+              </h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                Speak directly with our registered pharmacists about drug interactions, refills, and generic equivalents.
+              </p>
+              <button type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-teal-deep mt-gutter-xs">
+                <span data-design-text-token="label-lg">Book Appointment</span>
+              </button>
+            </div>
+            <div class="sm:col-span-5">
+              <div class="rounded-lg overflow-hidden h-64 bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKfjyhr3ul1gRWSpEKZvlUSR1sqJ3IWSSOYD3JWhro8kCKNEh336pfkAKJ0DyI-x1-ewsyoGc_wERbLn_RC0hpmrNVGyxvwXIjV1bAK0ea3rFh4lBElqtVH0Lf4ofsVvNJgNytm6KRD8QDVMSS_wOUcne4V_p8SOZxsyp11CHtMvuDcNKvL97ZPJXC3mO6M7zwF2I8jL2BUYE8DPabUzhnMQKdHLgWtxEJ6YxNcKg3ldMCkUZ2VtXVFVM" alt="Senior Clinical Pharmacist at Dev Medical" class="w-full h-full object-cover object-top" data-stitch-original-src="1d1afe6bb216004e===../../images/doctor_consult_2.jpg">
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. Verified Customer Reviews -->
+      <section class="bg-surface border-y border-outline-light py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin">
+          <div class="text-center mb-gutter-xl">
+            <h2 class="font-headline text-headline-lg text-on-surface tabular-nums text-balance" data-design-text-token="headline-lg">
+              4.8/5 rating from 7,000+ verified customers
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-alabaster rounded-lg border border-outline-light p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-1 text-primary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                  &#34;Uploaded my father&#39;s cardiac prescription at 9 AM and received sealed, temperature-checked medicines before 11 AM. Remarkably dependable.&#34;
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline-light">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ananya Deshmukh</span>
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Verified Buyer</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-alabaster rounded-lg border border-outline-light p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-1 text-primary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                  &#34;The pharmacist call-back helped clarify my Vitamin D3 dosage right away. Clean packaging and transparent INR pricing on coppercells.in.&#34;
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline-light">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rohan Kulkarni</span>
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Verified Buyer</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-alabaster rounded-lg border border-outline-light p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-1 text-primary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                  &#34;My go-to online pharmacy for monthly diabetes strips and skincare. Never had a single expired or tampered batch.&#34;
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline-light">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Meera Nair</span>
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Verified Buyer</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Express Delivery Promo Banner -->
+      <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-section">
+        <div class="rounded-xl bg-gradient-to-b lg:bg-gradient-to-r from-teal-deep via-teal-deep to-slate-teal p-gutter-lg lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center overflow-hidden">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <h2 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-teal-deep text-balance" data-design-text-token="display-lg">
+              Enjoy fast doorstep delivery within 2 hours
+            </h2>
+            <p class="font-body text-body-lg text-on-teal-deep max-w-prose" data-design-text-token="body-lg">
+              Temperature-controlled dispatch from our nearest licensed hub straight to your home.
+            </p>
+            <a href="#offers" class="inline-flex items-center justify-center rounded-full bg-surface text-primary px-gutter-xl py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-alabaster">
+              <span data-design-text-token="label-lg">Order Now</span>
+            </a>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-lg overflow-hidden h-64 lg:h-72 bg-surface/15">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXfC1YD5DWZM9BcEeJAbXTUKM78ie168U8tIm6Mzs2ZeRfkksY9VBJTb590SduV3gpOzWaqPvIp-WK9QnZvRH4VhXzIeYwNCpsvXajQOdv15cbLqkdQ3IMzjIO7yQWNt9y1ZKyNak8hFAAh3NcA4T9Q-J6IsMx_RAhx1AAo8Ubquzvv1F17A_ciAVPlBAPZKGkqPODbCOXC8hbc6Nt75fYZqPdBiYmJoEhuw_VToRHbXqGVL6s8A" alt="Dev Medical express courier with insulated pharmacy box" class="w-full h-full object-cover" data-stitch-original-src="f01792111bb4d47e===../../images/delivery_team.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Frequently Asked Questions -->
+      <section id="faq" class="bg-surface border-t border-outline-light py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <!-- Left Heading & Support -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Frequently Asked Questions
+            </h2>
+            <p class="font-body text-body-md text-on-surface-muted max-w-prose" data-design-text-token="body-md">
+              Need help with an active prescription or delivery window? Reach our pharmacist desk directly.
+            </p>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dev Medical Support (coppercells.in)</span>
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">care@coppercells.in · +91 22 4890 1200</span>
+            </div>
+          </div>
+
+          <!-- Right Accordion List -->
+          <div class="lg:col-span-7">
+            <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-outline-light border-t border-b border-outline-light">
+              <details class="group py-gutter-md" open>
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">How do I order prescription medicines on Dev Medical?</span>
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-muted transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm pr-gutter-xl">
+                  <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                    Click &#34;Order via Prescription&#34; in the header, upload a clear photo or PDF of your doctor&#39;s prescription, and our licensed pharmacist team will verify and confirm your order within minutes.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group py-gutter-md">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">Are all medicines and supplements 100% genuine?</span>
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-muted transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm pr-gutter-xl">
+                  <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                    Yes. Every product at Dev Medical is sourced directly from authorised pharmaceutical manufacturers and undergoes batch and expiry verification before dispatch.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group py-gutter-md">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">Where is 2-hour express delivery available?</span>
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-muted transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm pr-gutter-xl">
+                  <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                    2-hour express doorstep delivery is available across Mumbai, Bengaluru, Delhi NCR, Pune, and Hyderabad for orders placed between 7:00 AM and 10:00 PM.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group py-gutter-md">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">Can I consult a doctor if I don&#39;t have a prescription?</span>
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-muted transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm pr-gutter-xl">
+                  <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                    Yes. Book an instant video consultation with a certified General Physician through our Consult Doctor section to receive a valid digital prescription.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 11. Footer with Edge-to-Edge Oversized Watermark -->
+    <footer class="bg-sand border-t border-outline-light overflow-hidden">
+      <!-- Oversized Watermark Brand Typography -->
+      <div class="w-full overflow-hidden pt-gutter-xl pb-gutter-md px-gutter-md select-none flex justify-center" aria-hidden="true">
+        <svg class="w-full max-w-[1240px] h-auto text-slate-teal opacity-40" viewBox="0 0 1200 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="50%" y="155" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="180" letter-spacing="-4">Dev Medical</text>
+        </svg>
+      </div>
+
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-gutter-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl border-t border-outline-light">
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Quick Links</h3>
+          <a href="#top" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">Home</a>
+          <a href="#offers" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">Today&#39;s Offers</a>
+          <a href="#consult" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">Consult Doctor</a>
+          <a href="#faq" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">FAQs</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Categories</h3>
+          <a href="#categories" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">Diabetes Care</a>
+          <a href="#categories" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">Cardiac Care</a>
+          <a href="#categories" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">Skincare &amp; Pain Relief</a>
+          <a href="#categories" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">Immunity &amp; Baby Care</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Policies</h3>
+          <a href="#faq" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">Prescription Verification</a>
+          <a href="#faq" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">Return &amp; Refund Policy</a>
+          <a href="#faq" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">Privacy Policy</a>
+          <a href="#faq" class="font-body text-body-md text-on-surface-muted hover:text-on-surface" data-design-text-token="body-md">Terms of Service</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Contact &amp; Address</h3>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Dev Medical Pharmacy (coppercells.in)</p>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Plot 14, Linking Road, Bandra West, Mumbai 400050</p>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">care@coppercells.in · +91 22 4890 1200</p>
+        </div>
+      </div>
+
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-gutter-md border-t border-outline-light flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          © 2026 Dev Medical (coppercells.in). All rights reserved.
+        </span>
+        <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">
+          Licensed Retail &amp; Tele-Pharmacy
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var cartCountEl = document.getElementById('cart-count');
+      var count = 2;
+
+      document.querySelectorAll('.add-cart-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          count += 1;
+          if (cartCountEl) {
+            var span = cartCountEl.querySelector('span');
+            if (span) span.textContent = String(count);
+          }
+          var label = btn.querySelector('span');
+          if (label) {
+            var prev = label.textContent;
+            label.textContent = 'Added';
+            setTimeout(function () {
+              label.textContent = prev;
+            }, 900);
+          }
+        });
+      });
+
+      document.querySelectorAll('.wishlist-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (!icon) return;
+          var filled = icon.style.fontVariationSettings.indexOf('1') !== -1;
+          icon.style.fontVariationSettings = filled ? "'FILL' 0" : "'FILL' 1";
+          btn.classList.toggle('text-primary', !filled);
+          btn.classList.toggle('text-on-surface-muted', filled);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

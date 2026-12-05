@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1D2A32;
+  --color-on-primary: #FFFFFF;
+  --color-slate-teal: #8EB1BD;
+  --color-powder-blue: #A7C4CE;
+  --color-teal-deep: #294B56;
+  --color-on-teal-deep: #FFFFFF;
+  --color-teal-soft: #D8E7EC;
+  --color-on-teal-soft: #1D2A32;
+  --color-alabaster: #F8F9FA;
+  --color-sand: #F2F3F0;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #1D2A32;
+  --color-on-surface-muted: #536069;
+  --color-outline-light: #E5E8EB;
+  --color-outline: #85939C;
+
+  --color-cat-blue: #E8F1F5;
+  --color-cat-mint: #E9F3F0;
+  --color-cat-sand: #F4F1EA;
+  --color-cat-sage: #EDF3EC;
+  --color-cat-lavender: #EFEFF6;
+  --color-cat-peach: #F8EFEA;
+
+  --color-success: #2E6F5E;
+  --color-on-success: #FFFFFF;
+  --color-warning: #AC6600;
+  --color-error: #BA1A1A;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+
+  --transition-duration-state-change: 180ms;
+  --transition-duration-surface-enter: 280ms;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Typographic scale utilities matching Stitch design tokens */
+.text-display-xl {
+  font-size: 56px;
+  line-height: 64px;
+  letter-spacing: -1.12px;
+  font-weight: 600;
+}
+.text-display-xl-mobile {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.64px;
+  font-weight: 600;
+}
+.text-display-lg {
+  font-size: 44px;
+  line-height: 52px;
+  letter-spacing: -0.88px;
+  font-weight: 600;
+}
+.text-display-lg-mobile {
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.6px;
+  font-weight: 600;
+}
+.text-headline-lg {
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.64px;
+  font-weight: 600;
+}
+.text-headline-md {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.48px;
+  font-weight: 600;
+}
+.text-title-lg {
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-body-sm {
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+.text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
+.text-label-sm {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
