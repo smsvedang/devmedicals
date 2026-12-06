@@ -196,10 +196,10 @@ function createSeedState(): PharmacyState {
   ];
 
   const settings: StoreSettings = {
-    storeName: 'Dev Medical',
-    domain: 'coppercells.in',
+    storeName: 'Nearby Dev',
+    domain: '',
     supportPhone: '+91 22 4890 1200',
-    supportEmail: 'care@coppercells.in',
+    supportEmail: 'nearbydev@coppercells.com',
     hubAddress: 'Plot 14, Linking Road, Bandra West, Mumbai 400050',
     expressBannerText: 'Express 2-hour doorstep delivery via Shipmozo',
     freeDeliveryThreshold: 999,

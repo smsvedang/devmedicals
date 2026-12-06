@@ -129,7 +129,7 @@ export function PrescriptionsTab({
             </span>
             <h3 className="font-title text-title-md text-on-surface">No prescriptions in this queue</h3>
             <p className="font-body text-body-sm text-on-surface-muted max-w-sm">
-              New prescriptions uploaded by patients on the Dev Medical storefront appear here immediately for verification.
+              New prescriptions uploaded by patients on the Nearby Dev storefront appear here immediately for verification.
             </p>
           </div>
         ) : (

@@ -93,7 +93,7 @@ export function InventoryTab({
       batchNumber: formDraft.batchNumber ?? 'CC-2612A',
       expiryDate: formDraft.expiryDate ?? '2028-06',
       status: formDraft.status ?? 'active',
-      manufacturer: formDraft.manufacturer ?? 'Dev Medical Labs',
+      manufacturer: formDraft.manufacturer ?? 'Nearby Dev Labs',
       packSize: formDraft.packSize ?? '1 Unit',
       description: formDraft.description ?? 'Verified pharmacy formulation.',
       highlights: formDraft.highlights ?? ['Quality assured'],

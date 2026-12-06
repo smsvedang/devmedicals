@@ -207,9 +207,6 @@ export default function App() {
               <span className="font-headline text-title-lg text-on-surface leading-none whitespace-nowrap">
                 {state.settings.storeName}
               </span>
-              <span className="font-label text-label-sm text-on-surface-muted whitespace-nowrap">
-                {state.settings.domain}
-              </span>
             </div>
           </a>
 
@@ -552,7 +549,7 @@ export default function App() {
                   </h1>
 
                   <p className="font-body text-body-lg text-primary max-w-prose text-pretty">
-                    Dev Medical (coppercells.in) brings pharmacist-verified prescription medicines, clinical wellness supplements, and guaranteed express delivery together in one calm, reliable destination.
+                    Nearby Dev brings pharmacist-verified prescription medicines, clinical wellness supplements, and guaranteed express delivery together in one calm, reliable destination.
                   </p>
 
                   <div className="flex flex-wrap items-center gap-gutter-md">
@@ -577,7 +574,7 @@ export default function App() {
                   <div className="relative w-full max-w-md rounded-xl overflow-hidden bg-surface/30 border border-surface/50 shadow-sm h-[380px] lg:h-[440px]">
                     <ResilientImage
                       src={IMAGES.heroPharmacist}
-                      alt="Licensed Dev Medical pharmacist in white lab coat"
+                      alt="Licensed Nearby Dev doctor with stethoscope and pill box"
                       className="w-full h-full object-cover object-top"
                       fallbackIcon="medical_services"
                     />
@@ -1016,15 +1013,15 @@ export default function App() {
 
         <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-gutter-md border-t border-outline-light flex flex-wrap items-center justify-between gap-gutter-sm">
           <span className="font-body text-body-sm text-on-surface-muted">
-            © 2026 {state.settings.storeName} ({state.settings.domain}). All rights reserved.
+            © 2026 {state.settings.storeName}. All rights reserved.
           </span>
           <a
-            href="https://webhunters.in"
+            href="https://nexori.in"
             target="_blank"
             rel="noopener noreferrer"
             className="font-label text-label-md text-teal-deep hover:underline transition-colors"
           >
-            Powered by Webhunters
+            Powered by Nexori
           </a>
         </div>
       </footer>

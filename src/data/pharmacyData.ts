@@ -63,7 +63,7 @@ export interface FaqItem {
 
 export const IMAGES = {
   heroPharmacist:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCY2waMtD4Pu68rOObtavIuDwglVQYh1nNTVOI9G7DlZkAd3pBKM-XWYV2onir9OtcMvRiwYVlCkFa-eRjIPVYuaH1lhhBDR_lZMMifhD3P6eJ2xu0K9welDNM2WDz0Vapd5qWZ_3SzBTcfOaoFLjXiir930doNDPezy1Im4yQ9Bmu2o0Vvz39MmrKvsLNAm2TWjJn4tVszyUgqHRKKNsX7Dmsk_0CxDPHyDvKcbUmuuD5ZtaD1nEng8A',
+    '/src/assets/images/doctor_with_pill_box_1796576900288.jpg',
   catDiabetes:
     'https://lh3.googleusercontent.com/aida/ALJJyrAh_5qCkyF_ifGvevYKfWZ5DAstIvn0K1QtG5mzF5EvgW0N497FuXecqqorjrUk_h2yJpRFbrrczd8v5MTt_M3_0X-bo4AzvhEwJzYxmhbIezpvbJUq_sO8UfVFAHC0bHZ_f7IqqVDfI4y6S2IkC5WV6ahO_apuSH5S0KymvZlI_5YhEARq2SUHSnEAg0DF1jIuyqdwsGGEgzR-el1iZ-OfGBEU5EbEmJhojntMHmosUmTmd0y_',
   catCardiac:
@@ -503,7 +503,7 @@ export const REVIEWS: ReviewItem[] = [
 export const FAQS: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'How do I order prescription medicines on Dev Medical?',
+    question: 'How do I order prescription medicines on Nearby Dev?',
     answer:
       'Click "Order via Prescription" in the header, upload a clear photo or PDF of your doctor\'s prescription, and our licensed pharmacist team will verify and confirm your order within minutes.',
     defaultOpen: true,
@@ -512,7 +512,7 @@ export const FAQS: FaqItem[] = [
     id: 'faq-2',
     question: 'Are all medicines and supplements 100% genuine?',
     answer:
-      'Yes. Every product at Dev Medical is sourced directly from authorised pharmaceutical manufacturers and undergoes batch and expiry verification before dispatch.',
+      'Yes. Every product at Nearby Dev is sourced directly from authorised pharmaceutical manufacturers and undergoes batch and expiry verification before dispatch.',
   },
   {
     id: 'faq-3',
@@ -543,7 +543,7 @@ export const POLICIES: Record<PolicyContent['id'], PolicyContent> = {
     sections: [
       {
         heading: 'Registered Pharmacist Review',
-        body: 'Every Schedule H and H1 prescription uploaded to Dev Medical (coppercells.in) is reviewed by a state-registered pharmacist prior to dispensing. Orders are checked for patient name, doctor registration number, date of issue, and clear dosage instructions.',
+        body: 'Every Schedule H and H1 prescription uploaded to Nearby Dev is reviewed by a state-registered pharmacist prior to dispensing. Orders are checked for patient name, doctor registration number, date of issue, and clear dosage instructions.',
       },
       {
         heading: 'Batch & Cold-Chain Assurance',
@@ -562,7 +562,7 @@ export const POLICIES: Record<PolicyContent['id'], PolicyContent> = {
       },
       {
         heading: 'Damaged or Incorrect Batch Replacement',
-        body: 'If an item arrives damaged or differs from your verified prescription, contact care@coppercells.in within 48 hours for a free priority 2-hour replacement.',
+        body: 'If an item arrives damaged or differs from your verified prescription, contact nearbydev@coppercells.com within 48 hours for a free priority 2-hour replacement.',
       },
     ],
   },
@@ -577,7 +577,7 @@ export const POLICIES: Record<PolicyContent['id'], PolicyContent> = {
       },
       {
         heading: 'Zero Third-Party Ad Sharing',
-        body: 'Dev Medical never sells or shares patient health information with advertising networks or external marketers.',
+        body: 'Nearby Dev never sells or shares patient health information with advertising networks or external marketers.',
       },
     ],
   },
@@ -588,7 +588,7 @@ export const POLICIES: Record<PolicyContent['id'], PolicyContent> = {
     sections: [
       {
         heading: 'Tele-Pharmacy & Consultation Scope',
-        body: 'Video consultations on Dev Medical are intended for non-emergency primary care and prescription renewal. In the event of an acute medical emergency, please seek immediate in-person hospital care.',
+        body: 'Video consultations on Nearby Dev are intended for non-emergency primary care and prescription renewal. In the event of an acute medical emergency, please seek immediate in-person hospital care.',
       },
       {
         heading: 'Delivery Windows',
