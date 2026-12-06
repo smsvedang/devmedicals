@@ -387,7 +387,7 @@ export default function App() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="font-headline text-headline-lg text-on-surface">
-                  Dev Medical Admin Console
+                  Nearby Dev Admin Console
                 </h1>
                 <span className="px-2.5 py-0.5 rounded-full bg-teal-soft text-teal-deep font-label text-label-sm">
                   Live Sync
@@ -810,7 +810,7 @@ export default function App() {
                 <div className="rounded-lg overflow-hidden h-64 lg:h-72 bg-surface/15">
                   <ResilientImage
                     src={IMAGES.deliveryTeam}
-                    alt="Dev Medical express courier with insulated pharmacy box"
+                    alt="Nearby Dev express courier with insulated pharmacy box"
                     className="w-full h-full object-cover"
                     fallbackIcon="local_shipping"
                   />
