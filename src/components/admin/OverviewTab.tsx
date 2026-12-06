@@ -40,9 +40,6 @@ export function OverviewTab({ state, onNavigate }: OverviewTabProps) {
     const lowStockProducts = state.products.filter(
       (p) => p.stock <= p.reorderLevel
     );
-    const upcomingConsults = state.consultations.filter(
-      (c) => c.status === 'scheduled' || c.status === 'in_progress'
-    );
 
     const todayRevenue = validOrders
       .filter((o) => o.createdAt.startsWith('2026-12-05') || !o.createdAt.startsWith('2026-12-0'))
@@ -59,7 +56,6 @@ export function OverviewTab({ state, onNavigate }: OverviewTabProps) {
       lowStockCount: lowStockProducts.length,
       lowStockProducts,
       pendingRx,
-      upcomingConsults,
       todayRevenue: Math.max(todayRevenue, 6565),
       todayOrders: Math.max(todayOrders, 3),
     };
@@ -116,10 +112,10 @@ export function OverviewTab({ state, onNavigate }: OverviewTabProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* KPI Stat Strip — flat single-elevation hairline grid */}
+      {/* KPI Stat Strip */}
       <section
         aria-label="Key operational metrics"
-        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 bg-surface border border-outline-light rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-outline-light overflow-hidden"
+        className="grid grid-cols-1 sm:grid-cols-3 bg-surface border border-outline-light rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-outline-light overflow-hidden"
       >
         <div className="p-5 flex flex-col gap-1.5">
           <span className="font-label text-label-md text-on-surface-muted">
@@ -145,7 +141,7 @@ export function OverviewTab({ state, onNavigate }: OverviewTabProps) {
             {metrics.activeOrdersCount}
           </span>
           <span className="font-body text-body-sm text-teal-deep">
-            2-hour hub SLA · Inspect dispatch
+            Shipmozo 2-hr SLA · Inspect dispatch
           </span>
         </button>
 
@@ -164,27 +160,10 @@ export function OverviewTab({ state, onNavigate }: OverviewTabProps) {
             {state.prescriptions.length} total uploaded · Open Rx desk
           </span>
         </button>
-
-        <button
-          type="button"
-          onClick={() => onNavigate('inventory')}
-          className="p-5 text-left flex flex-col gap-1.5 hover:bg-alabaster transition-colors cursor-pointer"
-        >
-          <span className="font-label text-label-md text-on-surface-muted">
-            Low / Out-of-Stock SKUs
-          </span>
-          <span className="font-headline text-headline-lg text-error tabular-nums">
-            {metrics.lowStockCount}
-          </span>
-          <span className="font-body text-body-sm text-on-surface-muted tabular-nums">
-            Out of {state.products.length} catalog items · Restock
-          </span>
-        </button>
       </section>
 
       {/* Main Analytics Row */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
-        {/* 7-Day Trend Chart */}
         <section className="xl:col-span-8 bg-surface border border-outline-light rounded-lg p-6 flex flex-col justify-between gap-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -259,7 +238,6 @@ export function OverviewTab({ state, onNavigate }: OverviewTabProps) {
           </div>
         </section>
 
-        {/* Category Sales Mix */}
         <section className="xl:col-span-4 bg-surface border border-outline-light rounded-lg p-6 flex flex-col gap-5">
           <div>
             <h2 className="font-headline text-title-lg text-on-surface">
@@ -290,9 +268,8 @@ export function OverviewTab({ state, onNavigate }: OverviewTabProps) {
         </section>
       </div>
 
-      {/* Bottom Operational Tables */}
+      {/* Bottom Tables */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        {/* Recent Express Orders */}
         <section className="xl:col-span-7 bg-surface border border-outline-light rounded-lg overflow-hidden">
           <div className="px-5 py-4 border-b border-outline-light flex items-center justify-between gap-4">
             <h2 className="font-headline text-title-md text-on-surface">
@@ -355,18 +332,17 @@ export function OverviewTab({ state, onNavigate }: OverviewTabProps) {
           </div>
         </section>
 
-        {/* Action Required Desk */}
         <section className="xl:col-span-5 bg-surface border border-outline-light rounded-lg overflow-hidden flex flex-col">
           <div className="px-5 py-4 border-b border-outline-light flex items-center justify-between gap-4">
             <h2 className="font-headline text-title-md text-on-surface">
-              Clinical &amp; Stock Action Queue
+              Prescription &amp; Stock Action Queue
             </h2>
             <span className="font-mono text-[12px] text-on-surface-muted tabular-nums">
-              {metrics.pendingRxCount + metrics.lowStockCount + metrics.upcomingConsults.length} items
+              {metrics.pendingRxCount + metrics.lowStockCount} items
             </span>
           </div>
           <div className="divide-y divide-outline-light flex-1">
-            {metrics.pendingRx.slice(0, 2).map((rx) => (
+            {metrics.pendingRx.slice(0, 3).map((rx) => (
               <div
                 key={rx.id}
                 className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-alabaster transition-colors"
@@ -389,7 +365,7 @@ export function OverviewTab({ state, onNavigate }: OverviewTabProps) {
               </div>
             ))}
 
-            {metrics.lowStockProducts.slice(0, 2).map((prod) => (
+            {metrics.lowStockProducts.slice(0, 3).map((prod) => (
               <div
                 key={prod.id}
                 className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-alabaster transition-colors"
@@ -408,29 +384,6 @@ export function OverviewTab({ state, onNavigate }: OverviewTabProps) {
                   className="px-3 py-1.5 rounded-md border border-outline-light bg-surface hover:bg-sand font-label text-label-sm text-primary whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Restock
-                </button>
-              </div>
-            ))}
-
-            {metrics.upcomingConsults.slice(0, 2).map((con) => (
-              <div
-                key={con.id}
-                className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-alabaster transition-colors"
-              >
-                <div className="min-w-0">
-                  <div className="font-label text-label-md text-on-surface truncate">
-                    {con.type === 'physician' ? 'Doctor Video Consult' : 'Pharmacist Review'} · {con.patientName}
-                  </div>
-                  <div className="font-body text-body-sm text-on-surface-muted tabular-nums">
-                    Today at {con.slot} · {con.id}
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('consultations')}
-                  className="px-3 py-1.5 rounded-md border border-outline-light bg-surface hover:bg-sand font-label text-label-sm text-primary whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Open Slot
                 </button>
               </div>
             ))}

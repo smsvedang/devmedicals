@@ -36,9 +36,9 @@ export function SettingsTab({
 
       <form onSubmit={handleSubmit} className="bg-surface border border-outline-light rounded-lg p-6 flex flex-col gap-6">
         <div>
-          <h2 className="font-headline text-title-lg text-on-surface">Storefront &amp; Hub Configuration</h2>
+          <h2 className="font-headline text-title-lg text-on-surface">Storefront &amp; API Gateway Configuration</h2>
           <p className="font-body text-body-sm text-on-surface-muted">
-            Configure branding, support contacts, express delivery thresholds, and active pharmacist credentials for coppercells.in.
+            Configure Shipmozo logistics API, Cashfree payment gateway credentials, doctor availability text, and support details.
           </p>
         </div>
 
@@ -70,6 +70,59 @@ export function SettingsTab({
             />
           </div>
         </div>
+
+        {/* Shipping Integration (Shipmozo) */}
+        <div className="rounded-lg border border-outline-light bg-alabaster p-4 flex flex-col gap-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="font-title text-title-md text-on-surface">Shipping Gateway · Shipmozo</h3>
+              <p className="font-body text-body-sm text-on-surface-muted">Automated AWB generation and cold-chain courier dispatch</p>
+            </div>
+            <span className="px-2.5 py-1 rounded-full bg-teal-soft text-teal-deep font-label text-label-xs">
+              Integrated
+            </span>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="shipmozo-key" className="font-label text-label-sm text-on-surface">
+              Shipmozo API Key / Merchant Secret
+            </label>
+            <input
+              id="shipmozo-key"
+              type="text"
+              value={formData.shipmozoApiKey}
+              onChange={(e) => setFormData({ ...formData, shipmozoApiKey: e.target.value })}
+              placeholder="smz_live_..."
+              className="rounded-md border border-outline-light bg-surface px-3 py-2 font-mono text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-slate-teal"
+            />
+          </div>
+        </div>
+
+        {/* Payment Gateway (Cashfree) */}
+        <div className="rounded-lg border border-outline-light bg-alabaster p-4 flex flex-col gap-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="font-title text-title-md text-on-surface">Payment Gateway · Cashfree</h3>
+              <p className="font-body text-body-sm text-on-surface-muted">UPI, Cards, and NetBanking checkout integration</p>
+            </div>
+            <span className="px-2.5 py-1 rounded-full bg-teal-soft text-teal-deep font-label text-label-xs">
+              Integrated
+            </span>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="cashfree-id" className="font-label text-label-sm text-on-surface">
+              Cashfree App ID / Client Key
+            </label>
+            <input
+              id="cashfree-id"
+              type="text"
+              value={formData.cashfreeAppId}
+              onChange={(e) => setFormData({ ...formData, cashfreeAppId: e.target.value })}
+              placeholder="cf_live_..."
+              className="rounded-md border border-outline-light bg-surface px-3 py-2 font-mono text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-slate-teal"
+            />
+          </div>
+        </div>
+
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1.5">
@@ -114,51 +167,6 @@ export function SettingsTab({
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="free-thresh" className="font-label text-label-md text-on-surface">
-              Free Delivery Threshold (INR)
-            </label>
-            <input
-              id="free-thresh"
-              type="number"
-              min="0"
-              required
-              value={formData.freeDeliveryThreshold}
-              onChange={(e) => setFormData({ ...formData, freeDeliveryThreshold: Number(e.target.value) })}
-              className="rounded-md border border-outline-light bg-alabaster px-3.5 py-2.5 font-mono tabular-nums text-on-surface focus:outline-none focus:ring-2 focus:ring-slate-teal"
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="express-fee" className="font-label text-label-md text-on-surface">
-              Standard Express Delivery Fee (INR)
-            </label>
-            <input
-              id="express-fee"
-              type="number"
-              min="0"
-              required
-              value={formData.expressDeliveryFee}
-              onChange={(e) => setFormData({ ...formData, expressDeliveryFee: Number(e.target.value) })}
-              className="rounded-md border border-outline-light bg-alabaster px-3.5 py-2.5 font-mono tabular-nums text-on-surface focus:outline-none focus:ring-2 focus:ring-slate-teal"
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="pharmacist-duty" className="font-label text-label-md text-on-surface">
-            Registered Pharmacist on Duty (Audit Signature)
-          </label>
-          <input
-            id="pharmacist-duty"
-            type="text"
-            required
-            value={formData.pharmacistOnDuty}
-            onChange={(e) => setFormData({ ...formData, pharmacistOnDuty: e.target.value })}
-            className="rounded-md border border-outline-light bg-alabaster px-3.5 py-2.5 font-body text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-slate-teal"
-          />
-        </div>
-
         <div className="pt-4 border-t border-outline-light flex justify-end">
           <button
             type="submit"
@@ -174,7 +182,7 @@ export function SettingsTab({
         <div>
           <h2 className="font-headline text-title-lg text-on-surface">Demo Data &amp; State Reset</h2>
           <p className="font-body text-body-sm text-on-surface-muted">
-            Reset all orders, inventory levels, prescriptions, and consultations back to initial seed data.
+            Reset all orders, inventory levels, prescriptions, FAQs, and consultations back to initial seed data.
           </p>
         </div>
 

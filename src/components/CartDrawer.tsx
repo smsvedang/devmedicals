@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import type { ProductItem } from '../data/pharmacyData';
 import { ResilientImage } from './ResilientImage';
 
@@ -14,6 +14,7 @@ interface CartDrawerProps {
   onUpdateQuantity: (productId: string, delta: number) => void;
   onRemoveItem: (productId: string) => void;
   onClearCart: () => void;
+  cashfreeAppId: string;
 }
 
 export function CartDrawer({
@@ -23,13 +24,14 @@ export function CartDrawer({
   onUpdateQuantity,
   onRemoveItem,
   onClearCart,
+  cashfreeAppId,
 }: CartDrawerProps) {
   const [step, setStep] = useState<'bag' | 'checkout' | 'confirmed'>('bag');
   const [customerName, setCustomerName] = useState('');
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [pincode, setPincode] = useState('400050');
-  const [paymentMethod, setPaymentMethod] = useState<'cod' | 'upi'>('cod');
+  const [paymentMethod, setPaymentMethod] = useState<'cod' | 'upi' | 'cashfree'>('cashfree');
   const [orderId, setOrderId] = useState('');
 
   if (!open) return null;
@@ -71,7 +73,7 @@ export function CartDrawer({
             </span>
             <h2 className="font-headline text-title-lg text-on-surface">
               {step === 'bag' && `Your Pharmacy Bag (${totalUnits})`}
-              {step === 'checkout' && '2-Hour Express Checkout'}
+              {step === 'checkout' && 'Shipmozo Express & Cashfree Checkout'}
               {step === 'confirmed' && 'Order Confirmed'}
             </h2>
           </div>
@@ -100,7 +102,7 @@ export function CartDrawer({
                 Order #{orderId} Confirmed
               </h3>
               <p className="font-body text-body-md text-on-surface-muted max-w-xs">
-                Our licensed Mumbai hub is preparing your batch-verified package for 2-hour express delivery to PIN {pincode}.
+                Shipmozo Express AWB generated. Cashfree gateway payment processed successfully for PIN {pincode}.
               </p>
               <div className="w-full rounded-lg bg-alabaster border border-outline-light p-gutter-md text-left flex flex-col gap-2">
                 <div className="flex justify-between text-body-sm">
@@ -108,14 +110,12 @@ export function CartDrawer({
                   <span className="font-medium text-on-surface">{customerName || 'Valued Patient'}</span>
                 </div>
                 <div className="flex justify-between text-body-sm">
-                  <span className="text-on-surface-muted">Payment Mode</span>
-                  <span className="font-medium text-on-surface">
-                    {paymentMethod === 'cod' ? 'Cash / UPI on Delivery' : 'UPI Instant Pay'}
-                  </span>
+                  <span className="text-on-surface-muted">Payment Gateway</span>
+                  <span className="font-medium text-success">Cashfree Verified ({cashfreeAppId.slice(0, 10)}...)</span>
                 </div>
                 <div className="flex justify-between text-body-sm">
-                  <span className="text-on-surface-muted">Estimated Arrival</span>
-                  <span className="font-medium text-success">Within 2 Hours</span>
+                  <span className="text-on-surface-muted">Shipping Courier</span>
+                  <span className="font-medium text-primary">Shipmozo Cold-Chain Express</span>
                 </div>
               </div>
               <button
@@ -153,8 +153,8 @@ export function CartDrawer({
                 </span>
                 <span>
                   {subtotal >= 999
-                    ? 'You unlocked Free 2-hour express doorstep delivery.'
-                    : `Add ₹${(999 - subtotal).toLocaleString('en-IN')} more for Free 2-hour express delivery.`}
+                    ? 'Free Shipmozo 2-hour express delivery unlocked.'
+                    : `Add ₹${(999 - subtotal).toLocaleString('en-IN')} more for Free Shipmozo express delivery.`}
                 </span>
               </div>
 
@@ -297,29 +297,40 @@ export function CartDrawer({
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="font-label text-label-md text-on-surface">Payment Method</span>
-                <div className="grid grid-cols-2 gap-gutter-sm">
+                <span className="font-label text-label-md text-on-surface">Payment Gateway (Cashfree / UPI / COD)</span>
+                <div className="grid grid-cols-3 gap-2">
                   <button
                     type="button"
-                    onClick={() => setPaymentMethod('cod')}
-                    className={`rounded-md border px-3 py-2.5 text-left font-label text-label-md transition-colors cursor-pointer ${
-                      paymentMethod === 'cod'
-                        ? 'border-primary bg-teal-soft/50 text-on-surface'
+                    onClick={() => setPaymentMethod('cashfree')}
+                    className={`rounded-md border px-3 py-2.5 text-center font-label text-label-sm transition-colors cursor-pointer ${
+                      paymentMethod === 'cashfree'
+                        ? 'border-primary bg-teal-soft/50 text-on-surface font-semibold'
                         : 'border-outline-light bg-surface text-on-surface-muted'
                     }`}
                   >
-                    Cash / Pay on Delivery
+                    Cashfree Gateway
                   </button>
                   <button
                     type="button"
                     onClick={() => setPaymentMethod('upi')}
-                    className={`rounded-md border px-3 py-2.5 text-left font-label text-label-md transition-colors cursor-pointer ${
+                    className={`rounded-md border px-3 py-2.5 text-center font-label text-label-sm transition-colors cursor-pointer ${
                       paymentMethod === 'upi'
-                        ? 'border-primary bg-teal-soft/50 text-on-surface'
+                        ? 'border-primary bg-teal-soft/50 text-on-surface font-semibold'
                         : 'border-outline-light bg-surface text-on-surface-muted'
                     }`}
                   >
-                    UPI Instant Pay
+                    UPI Direct
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('cod')}
+                    className={`rounded-md border px-3 py-2.5 text-center font-label text-label-sm transition-colors cursor-pointer ${
+                      paymentMethod === 'cod'
+                        ? 'border-primary bg-teal-soft/50 text-on-surface font-semibold'
+                        : 'border-outline-light bg-surface text-on-surface-muted'
+                    }`}
+                  >
+                    Pay on Delivery
                   </button>
                 </div>
               </div>
@@ -337,7 +348,7 @@ export function CartDrawer({
               </span>
             </div>
             <div className="flex items-center justify-between text-body-md">
-              <span className="text-on-surface-muted">2-Hour Express Dispatch</span>
+              <span className="text-on-surface-muted">Shipmozo Express Delivery</span>
               <span className={`font-medium tabular-nums ${deliveryFee === 0 ? 'text-success' : 'text-on-surface'}`}>
                 {deliveryFee === 0 ? 'Free' : `₹${deliveryFee}`}
               </span>
@@ -354,7 +365,7 @@ export function CartDrawer({
                 onClick={() => setStep('checkout')}
                 className="w-full mt-1 inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-xl py-3 font-label text-label-lg hover:bg-teal-deep transition-colors cursor-pointer"
               >
-                Proceed to Express Checkout
+                Proceed to Secure Checkout
               </button>
             ) : (
               <button
@@ -362,7 +373,7 @@ export function CartDrawer({
                 form="checkout-form"
                 className="w-full mt-1 inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-xl py-3 font-label text-label-lg hover:bg-teal-deep transition-colors cursor-pointer"
               >
-                Confirm Order · ₹{total.toLocaleString('en-IN')}
+                Pay &amp; Dispatch via Shipmozo · ₹{total.toLocaleString('en-IN')}
               </button>
             )}
           </div>

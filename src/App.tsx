@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CartDrawer, type CartEntry } from './components/CartDrawer';
-import { ConsultationsTab } from './components/admin/ConsultationsTab';
 import { CustomersTab } from './components/admin/CustomersTab';
+import { FaqManagerTab } from './components/admin/FaqManagerTab';
 import { InventoryTab } from './components/admin/InventoryTab';
 import { OrdersTab } from './components/admin/OrdersTab';
 import { OverviewTab } from './components/admin/OverviewTab';
@@ -9,18 +9,15 @@ import { PrescriptionsTab } from './components/admin/PrescriptionsTab';
 import { SettingsTab } from './components/admin/SettingsTab';
 import type { AdminTabId } from './components/admin/adminUtils';
 import {
-  ConsultationModal,
   PolicyModal,
   PrescriptionModal,
   ProductDetailModal,
   SearchModal,
-  type ConsultType,
 } from './components/Modals';
 import { ProductCard } from './components/ProductCard';
 import { ResilientImage } from './components/ResilientImage';
 import {
   CATEGORIES,
-  FAQS,
   IMAGES,
   POLICIES,
   REVIEWS,
@@ -29,11 +26,9 @@ import {
   type PolicyContent,
   type ProductItem,
 } from './data/pharmacyData';
-import { usePharmacyStore, type InventoryProduct } from './store/usePharmacyStore';
+import { usePharmacyStore } from './store/usePharmacyStore';
 
-const INITIAL_CART: CartEntry[] = [
-  { product: { ...FAQS[0] } as any, quantity: 1 },
-];
+const INITIAL_CART: CartEntry[] = [];
 
 export default function App() {
   const {
@@ -42,8 +37,8 @@ export default function App() {
     updateOrder,
     addPrescription,
     reviewPrescription,
-    addConsultation,
-    updateConsultation,
+    saveFaq,
+    deleteFaq,
     saveProduct,
     adjustProductStock,
     toggleProductStatus,
@@ -67,10 +62,6 @@ export default function App() {
   const [rxModalOpen, setRxModalOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
-  const [consultModal, setConsultModal] = useState<{ open: boolean; type: ConsultType }>({
-    open: false,
-    type: 'physician',
-  });
   const [activePolicy, setActivePolicy] = useState<PolicyContent | null>(null);
 
   const totalCartItems = useMemo(
@@ -254,12 +245,6 @@ export default function App() {
                 Lab Tests
               </a>
               <a
-                href="#consult"
-                className="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-on-surface whitespace-nowrap shrink-0"
-              >
-                Consult Doctor
-              </a>
-              <a
                 href="#faq"
                 className="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-on-surface whitespace-nowrap shrink-0"
               >
@@ -378,13 +363,6 @@ export default function App() {
                 >
                   Categories
                 </a>
-                <a
-                  href="#consult"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2 font-label text-label-lg text-on-surface-muted"
-                >
-                  Consult Doctor
-                </a>
                 <button
                   type="button"
                   onClick={() => {
@@ -419,7 +397,7 @@ export default function App() {
                 </span>
               </div>
               <p className="font-body text-body-md text-on-surface-muted">
-                Managing orders, prescription verification queue, SKU inventory, and clinical sessions.
+                Complete content management: Orders, Shipmozo, Cashfree, FAQs, Inventory.
               </p>
             </div>
 
@@ -440,9 +418,9 @@ export default function App() {
             {[
               { id: 'overview', label: 'Overview', icon: 'dashboard' },
               { id: 'orders', label: `Orders (${state.orders.length})`, icon: 'receipt_long' },
-              { id: 'prescriptions', label: `Prescription Desk (${state.prescriptions.length})`, icon: 'prescriptions' },
+              { id: 'prescriptions', label: `Prescriptions (${state.prescriptions.length})`, icon: 'prescriptions' },
               { id: 'inventory', label: `Inventory (${state.products.length})`, icon: 'inventory_2' },
-              { id: 'consultations', label: `Consultations (${state.consultations.length})`, icon: 'medical_services' },
+              { id: 'faqs', label: `FAQs (${state.faqs.length})`, icon: 'help' },
               { id: 'customers', label: 'Customers CRM', icon: 'group' },
               { id: 'settings', label: 'Settings', icon: 'settings' },
             ].map((tab) => {
@@ -490,10 +468,11 @@ export default function App() {
                 onDeleteProduct={deleteProduct}
               />
             )}
-            {adminTab === 'consultations' && (
-              <ConsultationsTab
-                consultations={state.consultations}
-                onUpdateConsultation={updateConsultation}
+            {adminTab === 'faqs' && (
+              <FaqManagerTab
+                faqs={state.faqs}
+                onSaveFaq={saveFaq}
+                onDeleteFaq={deleteFaq}
               />
             )}
             {adminTab === 'customers' && <CustomersTab state={state} />}
@@ -563,7 +542,7 @@ export default function App() {
                         Fast Delivery
                       </span>
                       <span className="font-label text-label-md text-on-surface-muted">
-                        Within 2 Hours
+                        Shipmozo Express
                       </span>
                     </div>
                   </div>
@@ -573,7 +552,7 @@ export default function App() {
                   </h1>
 
                   <p className="font-body text-body-lg text-primary max-w-prose text-pretty">
-                    Dev Medical (coppercells.in) brings pharmacist-verified prescription medicines, clinical wellness supplements, and certified doctor consultations together in one calm, reliable destination.
+                    Dev Medical (coppercells.in) brings pharmacist-verified prescription medicines, clinical wellness supplements, and guaranteed express delivery together in one calm, reliable destination.
                   </p>
 
                   <div className="flex flex-wrap items-center gap-gutter-md">
@@ -585,10 +564,10 @@ export default function App() {
                     </a>
                     <button
                       type="button"
-                      onClick={() => setConsultModal({ open: true, type: 'physician' })}
+                      onClick={() => setRxModalOpen(true)}
                       className="inline-flex items-center justify-center rounded-full bg-surface text-on-surface px-gutter-lg py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-alabaster whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      <span>Consult a Doctor</span>
+                      <span>Upload Prescription</span>
                     </button>
                   </div>
                 </div>
@@ -762,77 +741,6 @@ export default function App() {
             </div>
           </section>
 
-          {/* 7. Doctor & Pharmacist Consultation Cards */}
-          <section id="consult" className="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-section">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
-              {/* Left Card: Deep Slate-Teal/Navy */}
-              <article className="rounded-xl bg-teal-deep text-on-teal-deep p-gutter-lg lg:p-gutter-xl grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center h-full">
-                <div className="sm:col-span-7 flex flex-col items-start gap-gutter-md">
-                  <span className="inline-flex items-center gap-gutter-xs rounded-full bg-surface/15 text-on-teal-deep px-3 py-1 font-label text-label-md">
-                    <span className="w-2 h-2 rounded-full bg-teal-soft" aria-hidden="true" />
-                    General Physician
-                  </span>
-                  <h3 className="font-headline text-headline-md text-on-teal-deep text-balance">
-                    Video Consult with Certified Doctors
-                  </h3>
-                  <p className="font-body text-body-md text-teal-soft">
-                    Get digital prescriptions and personalised medical advice within 15 minutes from Dr. Kavita Rao &amp; team.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setConsultModal({ open: true, type: 'physician' })}
-                    className="inline-flex items-center justify-center rounded-full bg-surface text-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-alabaster mt-gutter-xs whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span>Book Consultation</span>
-                  </button>
-                </div>
-                <div className="sm:col-span-5">
-                  <div className="rounded-lg overflow-hidden h-64 bg-primary/20">
-                    <ResilientImage
-                      src={IMAGES.doctorConsult1}
-                      alt="Dr. Kavita Rao General Physician"
-                      className="w-full h-full object-cover object-top"
-                      fallbackIcon="stethoscope"
-                    />
-                  </div>
-                </div>
-              </article>
-
-              {/* Right Card: Soft Off-White / Sand */}
-              <article className="rounded-xl bg-sand text-on-surface border border-outline-light p-gutter-lg lg:p-gutter-xl grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center h-full">
-                <div className="sm:col-span-7 flex flex-col items-start gap-gutter-md">
-                  <span className="inline-flex items-center gap-gutter-xs rounded-full bg-teal-soft text-on-teal-soft px-3 py-1 font-label text-label-md">
-                    <span className="w-2 h-2 rounded-full bg-success" aria-hidden="true" />
-                    Clinical Pharmacist
-                  </span>
-                  <h3 className="font-headline text-headline-md text-on-surface">
-                    Free Pharmacist Review
-                  </h3>
-                  <p className="font-body text-body-md text-on-surface-muted">
-                    Speak directly with our registered pharmacists about drug interactions, refills, and generic equivalents.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setConsultModal({ open: true, type: 'pharmacist' })}
-                    className="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-teal-deep mt-gutter-xs whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span>Book Appointment</span>
-                  </button>
-                </div>
-                <div className="sm:col-span-5">
-                  <div className="rounded-lg overflow-hidden h-64 bg-surface">
-                    <ResilientImage
-                      src={IMAGES.doctorConsult2}
-                      alt="Senior Clinical Pharmacist at Dev Medical"
-                      className="w-full h-full object-cover object-top"
-                      fallbackIcon="medication_liquid"
-                    />
-                  </div>
-                </div>
-              </article>
-            </div>
-          </section>
-
           {/* 8. Verified Customer Reviews */}
           <section className="bg-surface border-y border-outline-light py-section">
             <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin">
@@ -889,10 +797,10 @@ export default function App() {
             <div className="rounded-xl bg-gradient-to-b lg:bg-gradient-to-r from-teal-deep via-teal-deep to-slate-teal p-gutter-lg lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center overflow-hidden">
               <div className="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
                 <h2 className="font-headline text-display-lg-mobile lg:text-display-lg text-on-teal-deep text-balance">
-                  Enjoy fast doorstep delivery within 2 hours
+                  Enjoy fast doorstep delivery via Shipmozo
                 </h2>
                 <p className="font-body text-body-lg text-on-teal-deep max-w-prose">
-                  Temperature-controlled dispatch from our nearest licensed hub straight to your home.
+                  Temperature-controlled dispatch powered by Shipmozo Express from our nearest licensed hub straight to your home.
                 </p>
                 <a
                   href="#offers"
@@ -923,7 +831,7 @@ export default function App() {
                   Frequently Asked Questions
                 </h2>
                 <p className="font-body text-body-md text-on-surface-muted max-w-prose">
-                  Need help with an active prescription or delivery window? Reach our pharmacist desk directly.
+                  Need help with an active prescription or Shipmozo delivery tracking? Reach our pharmacist desk directly.
                 </p>
                 <div className="flex flex-col gap-gutter-xs pt-gutter-sm">
                   <span className="font-title text-title-md text-on-surface">
@@ -935,14 +843,14 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Accordion List */}
+              {/* Right Accordion List (Manageable via Admin Panel) */}
               <div className="lg:col-span-7">
                 <div className="divide-y divide-outline-light border-t border-b border-outline-light">
-                  {FAQS.map((faq) => (
+                  {state.faqs.map((faq, idx) => (
                     <details
                       key={faq.id}
                       className="group py-gutter-md"
-                      open={faq.defaultOpen}
+                      open={idx === 0}
                     >
                       <summary className="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface">
                         <span>{faq.question}</span>
@@ -967,7 +875,7 @@ export default function App() {
         </main>
       )}
 
-      {/* 11. Footer with Edge-to-Edge Oversized Watermark */}
+      {/* 11. Footer with Powered by Webhunters */}
       <footer className="bg-sand border-t border-outline-light overflow-hidden">
         {/* Oversized Watermark Brand Typography */}
         <div
@@ -1003,9 +911,6 @@ export default function App() {
             </a>
             <a href="#offers" className="font-body text-body-md text-on-surface-muted hover:text-on-surface">
               Today&apos;s Offers
-            </a>
-            <a href="#consult" className="font-body text-body-md text-on-surface-muted hover:text-on-surface">
-              Consult Doctor
             </a>
             <button
               type="button"
@@ -1113,9 +1018,14 @@ export default function App() {
           <span className="font-body text-body-sm text-on-surface-muted">
             © 2026 {state.settings.storeName} ({state.settings.domain}). All rights reserved.
           </span>
-          <span className="font-label text-label-md text-on-surface-muted">
-            Licensed Retail &amp; Tele-Pharmacy
-          </span>
+          <a
+            href="https://webhunters.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-label text-label-md text-teal-deep hover:underline transition-colors"
+          >
+            Powered by Webhunters
+          </a>
         </div>
       </footer>
 
@@ -1127,18 +1037,12 @@ export default function App() {
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveCartItem}
         onClearCart={() => setCart([])}
+        cashfreeAppId={state.settings.cashfreeAppId}
       />
 
       <PrescriptionModal
         open={rxModalOpen}
         onClose={() => setRxModalOpen(false)}
-      />
-
-      <ConsultationModal
-        key={consultModal.type}
-        open={consultModal.open}
-        initialType={consultModal.type}
-        onClose={() => setConsultModal((prev) => ({ ...prev, open: false }))}
       />
 
       <SearchModal

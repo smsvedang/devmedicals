@@ -1,11 +1,8 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import {
-  CATEGORIES,
-  PRODUCTS,
-  type PolicyContent,
-  type ProductItem,
-} from '../data/pharmacyData';
+import { PRODUCTS, type PolicyContent, type ProductItem } from '../data/pharmacyData';
 import { ResilientImage } from './ResilientImage';
+
+export type ConsultType = 'physician' | 'pharmacist';
 
 interface ModalShellProps {
   title: string;
@@ -229,192 +226,7 @@ export function PrescriptionModal({ open, onClose }: PrescriptionModalProps) {
   );
 }
 
-/* 2. Doctor & Pharmacist Consultation Modal */
-export type ConsultType = 'physician' | 'pharmacist';
-
-interface ConsultationModalProps {
-  open: boolean;
-  initialType: ConsultType;
-  onClose: () => void;
-}
-
-const TIME_SLOTS = ['10:30 AM', '11:15 AM', '12:00 PM', '04:30 PM', '06:00 PM', '07:15 PM'];
-
-export function ConsultationModal({
-  open,
-  initialType,
-  onClose,
-}: ConsultationModalProps) {
-  const [consultType, setConsultType] = useState<ConsultType>(initialType);
-  const [selectedSlot, setSelectedSlot] = useState<string>(TIME_SLOTS[0]);
-  const [patientName, setPatientName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [concern, setConcern] = useState('');
-  const [bookingId, setBookingId] = useState('');
-
-  if (!open) return null;
-
-  const activeType = consultType;
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setBookingId(`CON-${Math.floor(10000 + Math.random() * 90000)}`);
-  };
-
-  const handleResetAndClose = () => {
-    setBookingId('');
-    setConcern('');
-    onClose();
-  };
-
-  return (
-    <ModalShell
-      title={
-        activeType === 'physician'
-          ? 'Video Consult — General Physician'
-          : 'Book Free Pharmacist Review'
-      }
-      onClose={handleResetAndClose}
-    >
-      {bookingId ? (
-        <div className="py-gutter-md flex flex-col items-center text-center gap-gutter-md">
-          <div className="w-14 h-14 rounded-full bg-teal-soft text-success flex items-center justify-center">
-            <span className="material-symbols-outlined text-[30px]" aria-hidden="true">
-              event_available
-            </span>
-          </div>
-          <h3 className="font-headline text-headline-md text-on-surface">
-            Appointment Confirmed ({bookingId})
-          </h3>
-          <p className="font-body text-body-md text-on-surface-muted">
-            {activeType === 'physician'
-              ? `Your 15-minute video consultation with Dr. Kavita Rao & team is scheduled for today at ${selectedSlot}.`
-              : `Our senior clinical pharmacist will call ${phone} today at ${selectedSlot} for your medication review.`}
-          </p>
-          <button
-            type="button"
-            onClick={handleResetAndClose}
-            className="mt-2 inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-xl py-3 font-label text-label-lg hover:bg-teal-deep transition-colors cursor-pointer"
-          >
-            Back to Dev Medical
-          </button>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md">
-          <div className="grid grid-cols-2 gap-gutter-sm p-1 bg-sand rounded-lg">
-            <button
-              type="button"
-              onClick={() => setConsultType('physician')}
-              className={`px-3 py-2 rounded-md font-label text-label-md transition-colors cursor-pointer ${
-                activeType === 'physician'
-                  ? 'bg-surface text-primary shadow-sm'
-                  : 'text-on-surface-muted hover:text-on-surface'
-              }`}
-            >
-              General Physician (₹299)
-            </button>
-            <button
-              type="button"
-              onClick={() => setConsultType('pharmacist')}
-              className={`px-3 py-2 rounded-md font-label text-label-md transition-colors cursor-pointer ${
-                activeType === 'pharmacist'
-                  ? 'bg-surface text-primary shadow-sm'
-                  : 'text-on-surface-muted hover:text-on-surface'
-              }`}
-            >
-              Pharmacist Review (Free)
-            </button>
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <span className="font-label text-label-md text-on-surface">
-              Select Today&apos;s Available Slot
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              {TIME_SLOTS.map((slot) => (
-                <button
-                  key={slot}
-                  type="button"
-                  onClick={() => setSelectedSlot(slot)}
-                  className={`py-2 px-2.5 rounded-md border font-label text-label-md tabular-nums transition-colors cursor-pointer ${
-                    selectedSlot === slot
-                      ? 'border-primary bg-primary text-on-primary'
-                      : 'border-outline-light bg-alabaster text-on-surface hover:bg-sand'
-                  }`}
-                >
-                  {slot}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="consult-name" className="font-label text-label-md text-on-surface">
-                Patient Full Name
-              </label>
-              <input
-                id="consult-name"
-                type="text"
-                required
-                value={patientName}
-                onChange={(e) => setPatientName(e.target.value)}
-                placeholder="e.g. Rohan Kulkarni"
-                className="rounded-md border border-outline-light bg-alabaster px-3.5 py-2.5 font-body text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-slate-teal"
-              />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="consult-phone" className="font-label text-label-md text-on-surface">
-                Mobile Number
-              </label>
-              <input
-                id="consult-phone"
-                type="tel"
-                required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+91 98200 12345"
-                className="rounded-md border border-outline-light bg-alabaster px-3.5 py-2.5 font-body text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-slate-teal"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="consult-concern" className="font-label text-label-md text-on-surface">
-              {activeType === 'physician'
-                ? 'Brief Symptoms or Consultation Reason'
-                : 'Medications or Interaction Question'}
-            </label>
-            <textarea
-              id="consult-concern"
-              rows={2}
-              required
-              value={concern}
-              onChange={(e) => setConcern(e.target.value)}
-              placeholder={
-                activeType === 'physician'
-                  ? 'e.g. Seasonal fever and throat discomfort for 2 days'
-                  : 'e.g. Checking Vitamin D3 timing alongside BP medication'
-              }
-              className="rounded-md border border-outline-light bg-alabaster px-3.5 py-2.5 font-body text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-slate-teal"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="mt-1 inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-xl py-3 font-label text-label-lg hover:bg-teal-deep transition-colors cursor-pointer"
-          >
-            {activeType === 'physician'
-              ? `Confirm Video Consult · ₹299 (${selectedSlot})`
-              : `Confirm Free Review (${selectedSlot})`}
-          </button>
-        </form>
-      )}
-    </ModalShell>
-  );
-}
-
-/* 3. Search Medicines & Kits Modal */
+/* 2. Search Medicines & Kits Modal */
 interface SearchModalProps {
   open: boolean;
   onClose: () => void;
@@ -435,7 +247,7 @@ export function SearchModal({
   const trimmed = query.trim().toLowerCase();
   const matches = trimmed
     ? PRODUCTS.filter(
-        (p) =>
+        (p: ProductItem) =>
           p.name.toLowerCase().includes(trimmed) ||
           p.fullName.toLowerCase().includes(trimmed) ||
           p.description.toLowerCase().includes(trimmed) ||
@@ -463,26 +275,13 @@ export function SearchModal({
           />
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setQuery(cat.name.split(' ')[0])}
-              className="px-3 py-1.5 rounded-full bg-sand hover:bg-teal-soft text-on-surface font-label text-label-md transition-colors cursor-pointer"
-            >
-              {cat.name}
-            </button>
-          ))}
-        </div>
-
         {matches.length === 0 ? (
           <div className="py-8 text-center text-on-surface-muted font-body text-body-md">
             No products matched &ldquo;{query}&rdquo;. Try searching for &ldquo;Omega-3&rdquo;, &ldquo;Thermometer&rdquo;, or &ldquo;Diabetes&rdquo;.
           </div>
         ) : (
           <ul className="divide-y divide-outline-light">
-            {matches.map((item) => (
+            {matches.map((item: ProductItem) => (
               <li key={item.id} className="py-3 flex items-center justify-between gap-gutter-md">
                 <button
                   type="button"
@@ -524,7 +323,7 @@ export function SearchModal({
   );
 }
 
-/* 4. Product Quick-View Modal */
+/* 3. Product Quick-View Modal */
 interface ProductDetailModalProps {
   product: ProductItem | null;
   onClose: () => void;
@@ -578,7 +377,7 @@ export function ProductDetailModal({
           <p className="font-body text-body-md text-on-surface pt-1">{product.description}</p>
 
           <ul className="flex flex-col gap-1.5 pt-2">
-            {product.highlights.map((item) => (
+            {product.highlights.map((item: string) => (
               <li key={item} className="flex items-start gap-2 font-body text-body-sm text-on-surface-muted">
                 <span className="material-symbols-outlined text-[16px] text-success mt-0.5" aria-hidden="true">
                   check_circle
@@ -600,7 +399,7 @@ export function ProductDetailModal({
               Add to Bag · ₹{product.price.toLocaleString('en-IN')}
             </button>
             <span className="font-label text-label-md text-on-surface-muted">
-              2-hour express dispatch eligible
+              Shipmozo 2-hour express dispatch eligible
             </span>
           </div>
         </div>
@@ -609,7 +408,7 @@ export function ProductDetailModal({
   );
 }
 
-/* 5. Policy Info Modal */
+/* 4. Policy Info Modal */
 interface PolicyModalProps {
   policy: PolicyContent | null;
   onClose: () => void;
@@ -622,7 +421,7 @@ export function PolicyModal({ policy, onClose }: PolicyModalProps) {
     <ModalShell title={policy.title} onClose={onClose}>
       <div className="flex flex-col gap-gutter-md">
         <span className="font-label text-label-md text-on-surface-muted">{policy.updated}</span>
-        {policy.sections.map((section) => (
+        {policy.sections.map((section: { heading: string; body: string }) => (
           <div key={section.heading} className="flex flex-col gap-1">
             <h3 className="font-title text-title-md text-on-surface">{section.heading}</h3>
             <p className="font-body text-body-md text-on-surface-muted">{section.body}</p>

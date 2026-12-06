@@ -1,5 +1,4 @@
 import type {
-  ConsultationStatus,
   OrderStatus,
   PrescriptionStatus,
 } from '../../store/usePharmacyStore';
@@ -9,7 +8,7 @@ export type AdminTabId =
   | 'orders'
   | 'prescriptions'
   | 'inventory'
-  | 'consultations'
+  | 'faqs'
   | 'customers'
   | 'settings';
 
@@ -95,42 +94,11 @@ export const RX_STATUS_META: Record<
   },
 };
 
-export const CONSULT_STATUS_META: Record<
-  ConsultationStatus,
-  { label: string; textClass: string; bgClass: string; icon: string }
-> = {
-  scheduled: {
-    label: 'Scheduled',
-    textClass: 'text-teal-deep',
-    bgClass: 'bg-teal-soft/70',
-    icon: 'schedule',
-  },
-  in_progress: {
-    label: 'In Session',
-    textClass: 'text-warning',
-    bgClass: 'bg-warning/10',
-    icon: 'videocam',
-  },
-  completed: {
-    label: 'Completed',
-    textClass: 'text-success',
-    bgClass: 'bg-success/10',
-    icon: 'task_alt',
-  },
-  cancelled: {
-    label: 'Cancelled',
-    textClass: 'text-error',
-    bgClass: 'bg-error/10',
-    icon: 'event_busy',
-  },
-};
-
 export const COURIERS = [
   'Unassigned',
-  'Rajesh Sawant (Cold-Chain Bike #04)',
-  'Deepak More (Express Hub #02)',
-  'Sanjay Patil (Express Hub #01)',
-  'Imran Shaikh (Bandra West Rider #07)',
+  'Shipmozo Express (AWB: SMZ-8849102)',
+  'Shipmozo Cold-Chain Hub #02',
+  'BlueDart Express (AWB: BD-994120)',
 ];
 
 export function downloadCsv(filename: string, headers: string[], rows: (string | number)[][]) {
